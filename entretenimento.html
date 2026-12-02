@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entretenimento - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* HEADER ANIMADO */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 650px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CONTEÚDO */
+        .info-section {
+            padding: 4rem 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--rosa);
+        }
+
+        .info-card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--azul-profundo);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            color: var(--cinza-texto);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .info-card p strong {
+            color: var(--azul-profundo);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .info-card ul li {
+            font-size: 0.9rem;
+            color: var(--cinza-texto);
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+        .info-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* DESTAQUE ESPECIAL */
+        .destaque-card {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .destaque-card .icon {
+            font-size: 3rem;
+        }
+        .destaque-card h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--rosa);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .destaque-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        @media (max-width: 900px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .destaque-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <div class="footer-logo-icon">M</div>
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html" class="active">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>Explore o Sul Capixaba</h2>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html" class="active">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">LAZER E DIVERSÃO</span>
+        <h1>Entretenimento</h1>
+        <p>Cinema, teatro, música ao vivo e opções para curtir a noite na Capital Secreta.</p>
+    </header>
+
+    <section class="info-section">
+        <!-- Destaque: Eco Park Itabira -->
+        <div class="destaque-card">
+            <div class="icon">🌄</div>
+            <div>
+                <h3>Eco Park Itabira</h3>
+                <p>Muito além de um ponto turístico natural, o Eco Park Itabira é uma experiência de entretenimento completa. Aos domingos, o passeio de jardineira até os pés do Pico do Itabira inclui opções como almoço, passeio guiado e café da tarde. O mirante a quase 700m de altura proporciona um pôr do sol espetacular.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Contato:</strong> (28) 99253-5205 | Instagram: @eco_park_itabira</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <!-- Shopping Sul / Cinema -->
+            <div class="info-card">
+                <span class="icon">🎬</span>
+                <h3>Cinema e Shopping Sul</h3>
+                <p>O <strong>Shopping Sul</strong> é o principal centro de entretenimento indoor da cidade, com praça de alimentação, lojas e <strong>salas de cinema</strong>.</p>
+                <p><strong>Endereço:</strong> Av. Francisco Lacerda de Aguiar, 382 a 408 - Bairro Paraíso, Cachoeiro de Itapemirim - ES.</p>
+                <p><strong>Funcionamento das lojas:</strong> Segunda a Sábado: 10h às 22h | Domingo: 14h às 20h.</p>
+                <p><strong>Contato:</strong> (28) 3521-6421</p>
+            </div>
+
+            <!-- Perim Center -->
+            <div class="info-card">
+                <span class="icon">🛍️</span>
+                <h3>Perim Center</h3>
+                <p>O <strong>Perim Center</strong> é outro importante polo de compras e lazer de Cachoeiro, reunindo lojas, serviços e opções de alimentação.</p>
+                <p>Ideal para quem busca praticidade, variedade de marcas e um ambiente confortável para passear e se divertir.</p>
+                <p><strong>Dica:</strong> Bom local para combinar compras com uma refeição rápida ou um café.</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <!-- Teatro Rubem Braga -->
+            <div class="info-card">
+                <span class="icon">🎭</span>
+                <h3>Teatro Rubem Braga</h3>
+                <p>Inaugurado em 2000, o teatro tem capacidade para <strong>292 pessoas</strong> e é o principal espaço cultural da cidade para apresentações teatrais, dança, shows e sessões de cinema.</p>
+                <p>O local recebe tanto produções locais quanto nacionais, incluindo shows de stand-up comedy.</p>
+                <p><strong>Localização:</strong> Av. Beira Rio (próximo à churrascaria River's Grill).</p>
+            </div>
+
+            <!-- Vida Noturna -->
+            <div class="info-card">
+                <span class="icon">🍻</span>
+                <h3>Vida Noturna e Bares</h3>
+                <p>Cachoeiro tem uma cena noturna variada, com bares, pubs e casas de show que atendem a diferentes gostos.</p>
+                <ul>
+                    <li><strong>The One Club:</strong> Programação focada em eletrônico, hip hop e shows intimistas. Endereço: Av. Cristiano Dias Lopes Filho, s/n - Gilberto Machado. Telefone: (28) 3517-9541.</li>
+                    <li><strong>ZZ House:</strong> Funciona como restaurante-clube a partir das 20h, com bebidas variadas e ambiente para grupos. Endereço: Av. Francisco Mardegan, 920.</li>
+                    <li><strong>Verdinho Universitário:</strong> Bar bastante avaliado, conhecido pela música boa e cerveja gelada.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <!-- Praças e Lazer ao Ar Livre -->
+            <div class="info-card">
+                <span class="icon">🌳</span>
+                <h3>Praças e Lazer ao Ar Livre</h3>
+                <p>A cidade conta com espaços públicos para caminhadas, encontros e lazer em família.</p>
+                <ul>
+                    <li><strong>Praça de Fátima:</strong> Localizada na Av. Beira Rio, está passando por uma grande revitalização que inclui novo playground, pista de skate, academia popular e palco para eventos culturais.</li>
+                    <li><strong>Praça Louis Braille (Jardim Itapemirim):</strong> Revitalizada e com o primeiro <strong>Espaço Pet</strong> público da cidade, além de novo playground com escorregador, gangorra e balanço.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">M</div>
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+                <div class="social-icons"><a href="#">📷</a><a href="#">📱</a><a href="#">▶️</a></div>
+                <span class="footer-aviso">Redes sociais do projeto: dado precisa ser atualizado.</span>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="gastronomia.html">Gastronomia</a></li>
+                    <li><a href="roteiros.html">Roteiros</a></li>
+                    <li><a href="informacoes.html">Informações e Serviços</a></li>
+                    <li><a href="pontos-turisticos.html">Pontos turísticos</a></li>
+                    <li><a href="personalidades.html">Personalidades</a></li>
+                    <li><a href="hospedagem.html">Hospedagem</a></li>
+                    <li><a href="historia.html">História</a></li>
+                    <li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p>Prefeitura de Cachoeiro de Itapemirim — Centro Administrativo Hélio Carlos Manhães</p>
+                <p>Rua Brahim Antônio Seder, 96/102 — Centro, CEP 29300-060</p>
+                <a href="https://cachoeiro.es.gov.br" target="_blank" class="destaque">Site da prefeitura</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">E-mail e telefone do projeto: dado precisa ser atualizado.</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <a href="#">Créditos das fotografias na galeria.</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
