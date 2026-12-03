@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações e Serviços - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* HEADER PADRÃO */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-container {
+            padding: 4rem 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* TÍTULOS DE SEÇÃO */
+        .section-header {
+            text-align: center;
+            margin-top: 4rem;
+            margin-bottom: 2.5rem;
+        }
+        .section-header:first-child {
+            margin-top: 0;
+        }
+        .section-header h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: var(--azul-profundo);
+            margin-bottom: 0.5rem;
+        }
+        .section-header p {
+            color: var(--cinza-texto);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* GRID DE CARDS */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--rosa);
+        }
+
+        .info-card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--azul-profundo);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            color: var(--cinza-texto);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .info-card p strong {
+            color: var(--azul-profundo);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .info-card ul li {
+            font-size: 0.9rem;
+            color: var(--cinza-texto);
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #E2E8F0;
+            line-height: 1.5;
+        }
+        .info-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* FAIXA DE DISTÂNCIAS */
+        .distancias-section {
+            background: var(--azul-profundo);
+            color: var(--branco);
+            padding: 3rem 10%;
+            border-radius: 24px;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .distancia-item {
+            text-align: center;
+        }
+
+        .distancia-item h4 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .distancia-item p {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--branco);
+            margin: 0;
+        }
+
+        .distancia-item span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--rosa);
+            margin-top: 0.2rem;
+        }
+
+        /* DESTAQUE EMERGÊNCIA */
+        .emergencia-card {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(127, 29, 29, 0.2);
+        }
+        .emergencia-card .icon {
+            font-size: 3rem;
+        }
+        .emergencia-card h3 {
+            font-family: 'Merriweather', serif;
+            color: #fecaca;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        .emergencia-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .emergencia-numeros {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .emergencia-numeros span {
+            background: rgba(255,255,255,0.15);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* MAPA */
+        .mapa-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .mapa-header h2 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--azul-profundo);
+            margin-bottom: 0.5rem;
+        }
+        .mapa-header p {
+            color: var(--cinza-texto);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .mapa-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: 1px solid #E2E8F0;
+        }
+        .mapa-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .distancias-section {
+                padding: 2rem 5%;
+                gap: 1.5rem;
+            }
+            .emergencia-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .emergencia-numeros {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <div class="footer-logo-icon">M</div>
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html" class="active">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias Turisticos</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html" class="active">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html" class="active">Informações e Serviços</a></li>
+            <li><a href="guias-turisticos.html">Guias Turisticos</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">PLANEJE SUA VIAGEM</span>
+        <h1>Informações e Serviços</h1>
+        <p>Tudo o que você precisa saber para chegar, se localizar e contar com apoio durante a sua estadia.</p>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- SEÇÃO 1: COMO CHEGAR E DICAS -->
+        <div class="section-header">
+            <h2>Como chegar e se planejar</h2>
+            <p>Informações de acesso, melhor época e dicas para aproveitar a região.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="icon">🚗</span>
+                <h3>Acesso à Região</h3>
+                <p><strong>De carro:</strong> Cachoeiro está a aproximadamente 140 km de Vitória, capital do Espírito Santo. O acesso principal é pela BR-101, que corta a região sul do estado.</p>
+                <p><strong>De ônibus:</strong> Há linhas regulares partindo de Vitória e de outras cidades capixabas com destino ao terminal rodoviário de Cachoeiro.</p>
+            </div>
+            <div class="info-card">
+                <span class="icon">💡</span>
+                <h3>Dicas Úteis</h3>
+                <p><strong>Melhor época:</strong> Para quem busca cachoeiras e trilhas, os meses de outono e inverno (abril a setembro) oferecem temperaturas mais amenas e menor incidência de chuvas.</p>
+                <p><strong>Transporte local:</strong> O centro é relativamente compacto e pode ser explorado a pé. Para os distritos (São Vicente, Burarama), recomenda-se o uso de carro próprio ou táxi/aplicativo.</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="icon">📅</span>
+                <h3>Agendamentos</h3>
+                <p>Alguns passeios, como o Eco Park Itabira e a Floresta Nacional de Pacotuba, exigem <strong>agendamento prévio</strong>. Verifique os contatos com antecedência para garantir sua visita.</p>
+                <p>Para o Eco Park Itabira, o agendamento é feito pelo telefone (28) 9999-4138.</p>
+            </div>
+            <div class="info-card">
+                <span class="icon">🚌</span>
+                <h3>Rodoviária e Transporte Público</h3>
+                <p><strong>Rodoviária de Cachoeiro:</strong> Av. Francisco Lacerda de Aguiar, 345 - Gilberto Machado.</p>
+                <p><strong>Ônibus para Vitória:</strong> A empresa Viação Planeta opera a rota com cerca de 22 partidas diárias. A viagem dura em média 2h18.</p>
+                <p><strong>Consórcio NovoTrans:</strong> Para dúvidas sobre o Cartão Mais Cachoeiro. Telefone/WhatsApp: (28) 3526-5200.</p>
+            </div>
+        </div>
+
+        <!-- FAIXA DE DISTÂNCIAS -->
+        <div class="distancias-section">
+            <div class="distancia-item">
+                <h4>Vitória</h4>
+                <p>140 km</p>
+                <span>≈ 2h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>Rio de Janeiro</h4>
+                <p>380 km</p>
+                <span>≈ 5h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>Belo Horizonte</h4>
+                <p>450 km</p>
+                <span>≈ 6h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>São Paulo</h4>
+                <p>780 km</p>
+                <span>≈ 10h de carro</span>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 2: SERVIÇOS ESSENCIAIS -->
+        <div class="section-header">
+            <h2>Serviços Essenciais</h2>
+            <p>Saúde, segurança e apoio ao visitante para uma estadia tranquila.</p>
+        </div>
+
+        <!-- EMERGÊNCIA -->
+        <div class="emergencia-card">
+            <div class="icon">🚨</div>
+            <div>
+                <h3>Telefones de Emergência</h3>
+                <p>Em caso de urgência, acione imediatamente os serviços de socorro.</p>
+                <div class="emergencia-numeros">
+                    <span>SAMU: 192</span>
+                    <span>Bombeiros: 193</span>
+                    <span>Polícia Militar: 190</span>
+                    <span>Defesa Civil: 199</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <!-- Saúde -->
+            <div class="info-card">
+                <span class="icon">🏥</span>
+                <h3>Hospitais e Saúde</h3>
+                <p>A cidade conta com hospitais de referência para atendimento de urgência e emergência na região sul do Espírito Santo.</p>
+                <ul>
+                    <li><strong>Santa Casa de Misericórdia:</strong> R. Dr. Raulino de Oliveira, 71 - Centro. Telefone: (28) 2101-2121.</li>
+                    <li><strong>Hospital Evangélico:</strong> Rua Anacleto Ramos, 55 - Ferroviários. Telefone: (28) 3526-6166.</li>
+                    <li><strong>UPA Marbrasa:</strong> Unidade de Pronto Atendimento na região do Marbrasa.</li>
+                    <li><strong>UBS (Unidades Básicas de Saúde):</strong> O município possui 32 unidades, de segunda a sexta, das 7h às 16h.</li>
+                </ul>
+            </div>
+
+            <!-- Segurança -->
+            <div class="info-card">
+                <span class="icon">🛡️</span>
+                <h3>Segurança Pública</h3>
+                <p>Para ocorrências policiais e apoio à mulher, os serviços estão disponíveis na cidade.</p>
+                <ul>
+                    <li><strong>Delegacia da Mulher (Deam):</strong> Rua Coelho Melo, 01 - Ibitiquara. Telefone: (28) 3526-1734. Funcionamento: 8h às 18h.</li>
+                    <li><strong>Corpo de Bombeiros (3º BBM):</strong> Av. Francisco Mardegan, 29 - Marbrasa. Telefones: (28) 3515-2407 / (27) 98879-7628.</li>
+                    <li><strong>Defesa Civil Municipal:</strong> Plantão: (28) 98814-3497 / (28) 99958-0190.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-grid" style="grid-template-columns: 1fr;">
+            <!-- Utilidades e Apoio -->
+            <div class="info-card">
+                <span class="icon">📞</span>
+                <h3>Utilidades e Apoio ao Visitante</h3>
+                <p>Outros contatos e serviços úteis para quem está na cidade.</p>
+                <ul>
+                    <li><strong>Prefeitura de Cachoeiro:</strong> Centro Administrativo Hélio Carlos Manhães. Site oficial: cachoeiro.es.gov.br.</li>
+                    <li><strong>Procon Municipal:</strong> Para defesa do consumidor (verifique o endereço atualizado no site da prefeitura).</li>
+                    <li><strong>Fórum Desembargador Horta Araújo:</strong> Av. Monte Castelo, s/n - Independência.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 3: MAPA -->
+        <div class="section-header">
+            <h2>Localização no Mapa</h2>
+            <p>Use o mapa interativo para se localizar e planejar seu roteiro pela cidade.</p>
+        </div>
+        
+        <div class="mapa-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d119080.89745254421!2d-41.19967147808817!3d-20.80254848904169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+    </main>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">M</div>
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+                <div class="social-icons"><a href="#">📷</a><a href="#">📱</a><a href="#">▶️</a></div>
+                <span class="footer-aviso">Redes sociais do projeto: dado precisa ser atualizado.</span>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p>Prefeitura de Cachoeiro de Itapemirim — Centro Administrativo Hélio Carlos Manhães</p>
+                <p>Rua Brahim Antônio Seder, 96/102 — Centro, CEP 29300-060</p>
+                <a href="https://cachoeiro.es.gov.br" target="_blank" class="destaque">Site da prefeitura</a>
+            </div>
+        </div>
+        <div class="footer-new-bottom"><p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p><a href="#">Créditos das fotografias na galeria.</a></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
